@@ -25,7 +25,20 @@ jobs:
           enable-cache: true
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked
-      - run: uv run pytest
+      - if: matrix.os != 'ubuntu-latest' || matrix.python-version != '3.14'
+        run: uv run pytest
+      - name: Run tests with coverage
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        run: |
+          uv run --locked coverage run --branch --source=telegram_bot_core -m pytest
+          uv run --locked coverage xml
+      - uses: codecov/codecov-action@v7
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
 
   quality:
     runs-on: ubuntu-latest
