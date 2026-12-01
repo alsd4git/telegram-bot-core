@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Include the MIT license expression, license file and canonical source,
+  issue tracker and changelog URLs in built package metadata.
+
 ## [0.2.0] - 2026-10-17
 
 ### Added

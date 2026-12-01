@@ -3,7 +3,14 @@ name = "telegram-bot-core"
 version = "0.2.0"
 description = "Shared fail-closed Telegram authorization and message utilities"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/alsd4git/telegram-bot-core"
+Issues = "https://github.com/alsd4git/telegram-bot-core/issues"
+Changelog = "https://github.com/alsd4git/telegram-bot-core/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
